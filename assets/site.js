@@ -83,25 +83,28 @@
   const V = {
     cons: $('#cons'), circle: $('#cCircle'), square: $('#cSquare'), axes: $('#cAxes'), ticks: $('#cTicks'), ring: $('#ring'),
     gA: $('#ghostA'), gB: $('#ghostB'), fig: $('#fig'), lb: $('#fLB'), rb: $('#fRB'), arms: $('#fARMS'), legs: $('#fLEGS'),
-    head: $('#fHead'), pulse: $('#pulse'), disk: $('#disk'), prog: $('.progress')
+    head: $('#fHead'), pulse: $('#pulse'), disk: $('#disk'), rip1: $('#rip1'), rip2: $('#rip2'), prog: $('.progress'), settled: null
   };
   const drawEls = [V.circle, V.square, V.axes, V.ticks, ...$$('use', V.gA), ...$$('use', V.gB), V.lb, V.rb, V.arms, V.legs];
-  let loadK = 1;
+  const stage = $('#stage');
+  let loadK = 1, loadLin = 1;
 
   function draw(el, t) { put(el, 'strokeDashoffset', f3(100 * (1 - t))); }
 
   function renderVisual(p) {
-    const L = loadK;
-    draw(V.circle, Math.max(E(R(p, 0, 0.26)), L * 0.62));
-    draw(V.square, Math.max(E(R(p, 0.04, 0.32)), L * 0.3));
-    draw(V.axes, E(R(p, 0.1, 0.36)));
-    draw(V.ticks, E(R(p, 0.16, 0.38)));
-    put(V.ring, "opacity", f3(Math.max(R(p, 0.18, 0.34), L * 0.45)));
-    put(V.cons, '@opacity', f3(1 - 0.62 * E(R(p, 0.7, 0.88))));
+    // The construction draws itself on arrival (time-based), so the first screen is already whole.
+    // Scroll then assembles the figure, drops the head and blooms the teal disk.
+    const L = loadLin;
+    draw(V.circle, Math.max(E(R(L, 0, 0.62)), E(R(p, 0, 0.12))));
+    draw(V.square, Math.max(E(R(L, 0.14, 0.78)), E(R(p, 0, 0.14))));
+    draw(V.axes, Math.max(E(R(L, 0.3, 0.92)), E(R(p, 0, 0.16))));
+    draw(V.ticks, Math.max(E(R(L, 0.42, 1)), E(R(p, 0, 0.18))));
+    put(V.ring, 'opacity', f3(Math.max(E(R(L, 0.5, 1)), R(p, 0, 0.1))));
+    put(V.cons, '@opacity', f3(1 - 0.62 * E(R(p, 0.58, 0.8))));
 
-    const gOp = E(R(p, 0.22, 0.32)) * (1 - E(R(p, 0.56, 0.64)));
-    const gDraw = E(R(p, 0.22, 0.42));
-    const th = 26 * (1 - E(R(p, 0.42, 0.62)));
+    const gOp = Math.max(E(R(L, 0.55, 1)) * 0.9, E(R(p, 0, 0.06))) * (1 - E(R(p, 0.42, 0.52)));
+    const gDraw = Math.max(E(R(L, 0.55, 1)), E(R(p, 0, 0.14)));
+    const th = 26 * (1 - E(R(p, 0.08, 0.46)));
     [[V.gA, 1], [V.gB, -1]].forEach(([g, s]) => {
       put(g, '@opacity', f3(gOp));
       const [ua, ul] = g.children;
@@ -110,22 +113,28 @@
       draw(ua, gDraw); draw(ul, gDraw);
     });
 
-    const fDraw = E(R(p, 0.42, 0.58)), fill = E(R(p, 0.56, 0.68));
-    put(V.fig, '@opacity', p < 0.415 ? '0' : '1');
+    const fDraw = E(R(p, 0.16, 0.4)), fill = E(R(p, 0.36, 0.5));
+    put(V.fig, '@opacity', p < 0.155 ? '0' : '1');
     [V.lb, V.rb, V.arms, V.legs].forEach(u => { draw(u, fDraw); put(u, 'fillOpacity', f3(fill)); });
-    const off = (1 - E(R(p, 0.44, 0.62))) * 7;
+    const off = (1 - E(R(p, 0.16, 0.46))) * 7;
     put(V.lb, '@transform', `translate(${f3(-off)} 0)`);
     put(V.rb, '@transform', `translate(${f3(off)} 0)`);
 
-    const hT = R(p, 0.6, 0.7);
+    const hT = R(p, 0.44, 0.56);
     put(V.head, '@transform', `translate(0 ${f3(-(1 - back(hT)) * 9)})`);
-    put(V.head, '@opacity', f3(R(p, 0.6, 0.63)));
-    const pt = R(p, 0.68, 0.8);
+    put(V.head, '@opacity', f3(R(p, 0.44, 0.47)));
+    const pt = R(p, 0.54, 0.68);
     put(V.pulse, '@opacity', pt > 0 && pt < 1 ? f3(0.7 * (1 - pt)) : '0');
     put(V.pulse, '@transform', `translate(15.354 3.479) scale(${f3(1 + 2.4 * pt)}) translate(-15.354 -3.479)`);
 
-    const dr = 340 * E(R(p, 0.7, 0.86));
-    put(V.disk, '@r', f3(dr));
+    put(V.disk, '@r', f3(340 * E(R(p, 0.54, 0.76))));
+    [[V.rip1, 0.66, 0.9], [V.rip2, 0.72, 0.96]].forEach(([el, a, b]) => {
+      const t = R(p, a, b);
+      put(el, '@r', f3(340 + 150 * E(t)));
+      put(el, '@opacity', t > 0 && t < 1 ? f3(0.55 * (1 - t)) : '0');
+    });
+    const settled = p > 0.97;
+    if (settled !== V.settled) { V.settled = settled; stage.classList.toggle('settled', settled && heroOnScreen); }
     put(V.prog, '--p', f3(p));
   }
 
@@ -153,12 +162,12 @@
   function tick(now) {
     const dt = Math.min(100, now - (lastTick || now));
     lastTick = now;
-    if (loadK < 1) loadK = E(clamp((now - loadStart) / 1500));
-    shown += (target - shown) * (1 - Math.pow(1 - 0.14, dt / 16.667));
+    if (loadLin < 1) { loadLin = clamp((now - loadStart) / 2000); loadK = E(clamp(loadLin * 1.6)); }
+    shown += (target - shown) * (1 - Math.pow(1 - 0.17, dt / 16.667));
     const converged = Math.abs(target - shown) < 0.0004;
     if (converged) shown = target;
     renderVisual(shown); renderCaptions(shown);
-    if (converged && loadK >= 1) { rafId = null; lastTick = 0; }
+    if (converged && loadLin >= 1) { rafId = null; lastTick = 0; }
     else rafId = requestAnimationFrame(tick);
   }
   function kick() { if (rafId === null && heroOnScreen && scrubOn) rafId = requestAnimationFrame(tick); }
@@ -171,7 +180,7 @@
     addEventListener('scroll', onHeroScroll, { passive: true });
     addEventListener('resize', onHeroScroll, { passive: true });
     target = shown = heroProgress();
-    if (shown < 0.02) { loadK = 0; loadStart = performance.now(); }
+    if (shown < 0.02) { loadK = 0; loadLin = 0; loadStart = performance.now(); }
     renderVisual(shown); renderCaptions(shown);
     kick();
   }
@@ -179,11 +188,11 @@
     scrubOn = false;
     removeEventListener('scroll', onHeroScroll); removeEventListener('resize', onHeroScroll);
     if (rafId !== null) { cancelAnimationFrame(rafId); rafId = null; }
-    loadK = 1;
+    loadK = 1; loadLin = 1;
     renderVisual(1);
     drawEls.forEach(el => { el.style.strokeDasharray = ''; });
   }
-  new IntersectionObserver(es => { heroOnScreen = es[0].isIntersecting; if (heroOnScreen) onHeroScroll(); }, { rootMargin: '100px 0px' }).observe(hero);
+  new IntersectionObserver(es => { heroOnScreen = es[0].isIntersecting; stage.classList.toggle('settled', heroOnScreen && !!V.settled); if (heroOnScreen) onHeroScroll(); }, { rootMargin: '100px 0px' }).observe(hero);
 
   /* ---------- page: counters, reveals, living elements ---------- */
   const counters = $$('[data-count]');

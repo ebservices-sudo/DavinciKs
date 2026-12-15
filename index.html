@@ -61,6 +61,8 @@
           <stop offset="0" stop-color="#2a9aa1"/><stop offset="1" stop-color="#1b7a81"/>
         </radialGradient>
       </defs>
+      <circle id="rip1" class="rip" cx="500" cy="520" r="340" opacity="0"/>
+      <circle id="rip2" class="rip" cx="500" cy="520" r="340" opacity="0"/>
       <circle id="disk" cx="500" cy="520" r="340" fill="url(#diskGrad)"/>
       <g id="cons" class="cons" opacity=".38">
         <g class="ring" id="ring"><path d="M952.0 470.0L970.0 470.0M950.3 509.4L958.2 510.1M945.1 548.5L953.0 549.9M936.6 587.0L944.3 589.1M924.7 624.6L932.3 627.3M909.7 661.0L916.9 664.4M891.4 696.0L907.0 705.0M870.3 729.3L876.8 733.8M846.3 760.5L852.4 765.7M819.6 789.6L825.3 795.3M790.5 816.3L795.7 822.4M759.3 840.3L763.8 846.8M726.0 861.4L735.0 877.0M691.0 879.7L694.4 886.9M654.6 894.7L657.3 902.3M617.0 906.6L619.1 914.3M578.5 915.1L579.9 923.0M539.4 920.3L540.1 928.2M500.0 922.0L500.0 940.0M460.6 920.3L459.9 928.2M421.5 915.1L420.1 923.0M383.0 906.6L380.9 914.3M345.4 894.7L342.7 902.3M309.0 879.7L305.6 886.9M274.0 861.4L265.0 877.0M240.7 840.3L236.2 846.8M209.5 816.3L204.3 822.4M180.4 789.6L174.7 795.3M153.7 760.5L147.6 765.7M129.7 729.3L123.2 733.8M108.6 696.0L93.0 705.0M90.3 661.0L83.1 664.4M75.3 624.6L67.7 627.3M63.4 587.0L55.7 589.1M54.9 548.5L47.0 549.9M49.7 509.4L41.8 510.1M48.0 470.0L30.0 470.0M49.7 430.6L41.8 429.9M54.9 391.5L47.0 390.1M63.4 353.0L55.7 350.9M75.3 315.4L67.7 312.7M90.3 279.0L83.1 275.6M108.6 244.0L93.0 235.0M129.7 210.7L123.2 206.2M153.7 179.5L147.6 174.3M180.4 150.4L174.7 144.7M209.5 123.7L204.3 117.6M240.7 99.7L236.2 93.2M274.0 78.6L265.0 63.0M309.0 60.3L305.6 53.1M345.4 45.3L342.7 37.7M383.0 33.4L380.9 25.7M421.5 24.9L420.1 17.0M460.6 19.7L459.9 11.8M500.0 18.0L500.0 0.0M539.4 19.7L540.1 11.8M578.5 24.9L579.9 17.0M617.0 33.4L619.1 25.7M654.6 45.3L657.3 37.7M691.0 60.3L694.4 53.1M726.0 78.6L735.0 63.0M759.3 99.7L763.8 93.2M790.5 123.7L795.7 117.6M819.6 150.4L825.3 144.7M846.3 179.5L852.4 174.3M870.3 210.7L876.8 206.2M891.4 244.0L907.0 235.0M909.7 279.0L916.9 275.6M924.7 315.4L932.3 312.7M936.6 353.0L944.3 350.9M945.1 391.5L953.0 390.1M950.3 430.6L958.2 429.9"/></g>
@@ -86,26 +88,19 @@
     <div class="scrim-side" aria-hidden="true"></div>
 
     <div class="bands" id="bands">
-      <div class="band fx-blur" data-a="0" data-b="0.19">
+      <div class="band fx-blur" data-a="0" data-b="0.31">
         <p class="kicker mono">Poliklinika DaVinci · Fushë Kosovë</p>
         <h1 class="band-h" data-split>Cili është kuptimi i jetës, nëse nuk kemi trup të shëndetshëm?</h1>
         <p class="cue mono" aria-hidden="true"><span class="cue-line"></span>Rrëshqit poshtë</p>
       </div>
-      <div class="band fx-grid" data-a="0.21" data-b="0.4" data-spread="0.5">
+      <div class="band fx-meet" data-a="0.33" data-b="0.66">
         <p class="kicker mono">Rreth vitit 1490</p>
-        <p class="band-h" data-split>Leonardo e vizatoi trupin e njeriut në ekuilibër të përsosur.</p>
+        <p class="band-h" data-split>Leonardo e vizatoi trupin në ekuilibër.</p>
+        <p class="band-sub">Ne kujdesemi që i yti ta ruajë atë ekuilibër.</p>
       </div>
-      <div class="band fx-meet" data-a="0.42" data-b="0.61">
-        <p class="band-h" data-split>Ne kujdesemi që trupi yt ta ruajë atë ekuilibër.</p>
-        <p class="band-sub">Nga kontrolli i parë deri te rezultati i fundit, në një vend.</p>
-      </div>
-      <div class="band fx-punch" data-a="0.63" data-b="0.81">
-        <p class="band-h" data-split data-em="20">20 shërbime. Laborator, CT dhe farmaci.</p>
-        <p class="band-sub">Të gjitha nën një çati, në Rr. Dardania 202.</p>
-      </div>
-      <div class="band fx-rise" data-a="0.83" data-b="1" data-ramp="0.06">
+      <div class="band fx-rise" data-a="0.68" data-b="1" data-ramp="0.1">
         <p class="band-h" data-split>Duart që përkujdesen për mirëqenien tënde.</p>
-        <p class="band-sub">Hapur çdo ditë, nga 07:00 deri në 23:00. Edhe të dielën.</p>
+        <p class="band-sub">20 shërbime, laborator, CT dhe farmaci. Hapur çdo ditë, 07:00 deri 23:00.</p>
         <div class="band-cta">
           <a class="btn" href="#termini">Cakto terminin</a>
           <a class="btn btn-ghost mono" href="tel:+38349607040">049 607 040</a>
