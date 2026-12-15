@@ -18,4 +18,4 @@ Then open http://localhost:8080.
 
 ## Deploy
 
-Upload `index.html` and the `assets/` folder to any static host. Before the first deploy, replace the two `example.com` links under the `<!-- DEPLOY STEP -->` comment in `index.html` with the live address.
+Upload `index.html` and the `assets/` folder to any static host. Before the first deploy, if the address changes, update the og:url, og:image and canonical links under the `<!-- DEPLOY STEP -->` comment in `index.html`. Current address: https://poliklinika-davinci.netlify.app (site created, first deploy pending).
