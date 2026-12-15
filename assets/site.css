@@ -73,7 +73,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;opa
 .menu-btn[aria-expanded="true"] i:last-of-type{transform:translateY(-4px) rotate(-45deg)}
 
 /* ===================== HERO ===================== */
-.hero{position:relative;height:620vh;background:var(--night);color:var(--on-night)}
+.hero{position:relative;height:300vh;background:var(--night);color:var(--on-night)}
 .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 .hero-glow{position:absolute;inset:-20%;background:radial-gradient(ellipse 50% 45% at 68% 52%,rgba(32,135,142,.28),transparent 70%),radial-gradient(ellipse 60% 50% at 10% 100%,rgba(73,183,177,.08),transparent 70%);animation:glow 18s ease-in-out infinite alternate;animation-delay:-6s}
 @keyframes glow{to{transform:translate3d(-2%,1.5%,0) scale(1.04)}}
@@ -86,6 +86,10 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;opa
 .ghost use{fill:none;stroke:var(--mint);stroke-width:.09}
 .fig use,.fig #fHead circle{fill:#f3fbfa;stroke:#f3fbfa;stroke-width:.12}
 .pulse{fill:none;stroke:#f3fbfa;stroke-width:.14}
+.rip{fill:none;stroke:var(--mint);stroke-width:1.6}
+#disk{transform-box:fill-box;transform-origin:center}
+.stage.settled #disk{animation:breathe-disk 6s ease-in-out infinite;animation-delay:-1.5s}
+@keyframes breathe-disk{50%{transform:scale(1.025)}}
 .scrim-side{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(6,31,35,.92) 0%,rgba(6,31,35,.72) 34%,rgba(6,31,35,0) 58%)}
 .bands{position:absolute;left:max(24px,calc((100vw - 1240px)/2));top:0;bottom:0;width:min(44vw,600px)}
 .band{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);opacity:0;text-shadow:var(--tshadow)}
@@ -414,7 +418,7 @@ textarea{resize:vertical;min-height:96px}
   .band-sub{margin-top:14px}
   .cue{margin-top:20px}
   .band::before{inset:-14% -10%}
-  .hero{height:560vh}
+  .hero{height:260vh}
   .stats{grid-template-columns:1fr 1fr;row-gap:30px}
   .svc-cols{grid-template-columns:1fr}
   .team-grid{grid-template-columns:repeat(2,1fr)}

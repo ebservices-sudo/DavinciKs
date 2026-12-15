@@ -32,15 +32,17 @@ Patients' real pains in Kosovo (research): queueing for a number at dawn, waitin
 - Body: **Figtree** 400, 500 and 600.
 - Mono: **JetBrains Mono** 500 for labels, prices and readouts, so prices read like a lab printout.
 
-## 4. Band map (hero is 540vh, scroll range 440vh)
+## 4. Band map (hero is 300vh on desktop and 260vh on phones; shortened at the owner's request)
+
+On arrival, the construction (circle, square, axes, ticks and two ghost poses) draws itself in about 2 seconds, so the first screen is complete before any scrolling. Scroll then assembles the figure, drops the head, blooms the teal disk with two ripple rings, and settles into a slow breathing pulse.
 
 | Band | Range (starting point) | Drawing moment | Copy (verbatim) | Entrance |
 |---|---|---|---|---|
-| 1 | 0.00 to 0.20 | circle and square begin to draw | kicker "Poliklinika DaVinci · Fushë Kosovë" / "Cili është kuptimi i jetës, nëse nuk kemi trup të shëndetshëm?" / cue "Rrëshqit poshtë" | blur-to-sharp, settled on load |
-| 2 | 0.22 to 0.42 | square closes, proportion ticks, two ghost poses appear | kicker "Rreth vitit 1490" / "Leonardo e vizatoi trupin e njeriut në ekuilibër të përsosur." | grid snap-align (a pen ruling a line) |
-| 3 | 0.44 to 0.62 | the two poses converge into one | "Ne kujdesemi që trupi yt ta ruajë atë ekuilibër." / "Nga kontrolli i parë deri te rezultati i fundit, në një vend." | halves meeting (limbs converging) |
-| 4 | 0.64 to 0.80 | head lands, figure fills, teal disk grows | "20 shërbime. Laborator, CT dhe farmaci." / "Të gjitha nën një çati, në Rr. Dardania 202." | word-punch (head landing) |
-| 5 | 0.82 to 1.00 | settled logo on teal disk | "Duart që përkujdesen për mirëqenien tënde." / "Hapur çdo ditë, nga 07:00 deri në 23:00. Edhe të dielën." / CTA "Cakto terminin" + "049 607 040" | word-by-word rise, staged settle |
+| 1 | 0.00 to 0.31 | construction complete, ghost poses spread | kicker "Poliklinika DaVinci · Fushë Kosovë" / "Cili është kuptimi i jetës, nëse nuk kemi trup të shëndetshëm?" / cue "Rrëshqit poshtë" | blur-to-sharp, settled on load |
+| 2 | 0.33 to 0.66 | poses converge, figure fills, head lands | kicker "Rreth vitit 1490" / "Leonardo e vizatoi trupin në ekuilibër." / "Ne kujdesemi që i yti ta ruajë atë ekuilibër." | halves meeting (limbs converging) |
+| 3 | 0.68 to 1.00 | disk blooms, ripples, settled logo | "Duart që përkujdesen për mirëqenien tënde." / "20 shërbime, laborator, CT dhe farmaci. Hapur çdo ditë, 07:00 deri 23:00." / CTA "Cakto terminin" + "049 607 040" | word-by-word rise, staged settle |
+
+Flick test at this length: bands 1 and 2 hold for 4 normal flicks and band 3 for 7. None can be skipped at 360px steps. That's a deliberate trade for a shorter hero.
 
 ## 5. Static hero (reduced motion)
 
