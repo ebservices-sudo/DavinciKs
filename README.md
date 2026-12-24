@@ -1,21 +1,20 @@
 # Poliklinika DaVinci · website
 
-A one-page website for Poliklinika DaVinci in Fushë Kosovë, in Albanian. It's plain HTML, CSS and JavaScript, with no build step and no framework.
+One-page website in Albanian. Plain HTML, CSS and JavaScript, no build step.
 
-- `index.html` is the whole page.
-- `assets/site.css` holds the styles, and `assets/site.js` handles behaviour: the scroll-drawn hero, the price finder, the booking form and the live "open now" status.
-- `assets/prices.js` holds the 374 published prices (name, euros, category). Edit it to change a price.
-- `assets/img/` holds the clinic's own photos and staff portraits.
-- `docs/design-package.md` is the design plan. It isn't part of the live site.
+- `index.html`: the page
+- `assets/site.css`, `assets/site.js`: styles and behaviour
+- `assets/prices.js`: the 374 published prices. Edit a number here to change a price.
+- `assets/hero.mp4`, `assets/img/`: the logo intro, 3D objects, clinic photos and staff portraits
+- `docs/design-package.md`: design notes
+- `tools/render/`: the Blender scripts that made the 3D images (needs `pip install bpy scikit-image shapely svgpathtools`)
 
-## Preview locally
+## Preview
 
 ```bash
 python3 -m http.server 8080
 ```
 
-Then open http://localhost:8080.
+## Publish
 
-## Deploy
-
-Upload `index.html` and the `assets/` folder to any static host. Before the first deploy, if the address changes, update the og:url, og:image and canonical links under the `<!-- DEPLOY STEP -->` comment in `index.html`. Live at https://ebservices-sudo.github.io/DavinciKs/ (GitHub Pages, served from the `gh-pages` branch, which holds only `index.html`, `assets/` and `.nojekyll`).
+Live at https://ebservices-sudo.github.io/DavinciKs/ from the `gh-pages` branch, which holds only `index.html`, `assets/` and `.nojekyll`. If the address changes, update the links under `<!-- DEPLOY STEP -->` in `index.html`.
