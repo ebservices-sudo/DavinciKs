@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Poliklinika DaVinci · Fushë Kosovë · Hapur çdo ditë 07:00 deri 23:00</title>
 <meta name="description" content="Poliklinika DaVinci në Fushë Kosovë: 20 shërbime, laborator, CT dhe farmaci në një ndërtesë. Hapur çdo ditë nga 07:00 deri në 23:00. Çmimet janë publike.">
-<meta name="theme-color" content="#1f8a91">
+<meta name="theme-color" content="#1a7b82">
 <!-- DEPLOY STEP: if the address changes, update og:url, og:image and canonical -->
 <meta property="og:type" content="website">
 <meta property="og:title" content="Poliklinika DaVinci · Duart që përkujdesen për mirëqenien tënde">
@@ -15,12 +15,11 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://ebservices-sudo.github.io/DavinciKs/">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-<link rel="preload" as="image" href="assets/img/hero.webp" fetchpriority="high">
+<link rel="preload" as="image" href="assets/img/hero.webp" imagesrcset="assets/img/hero-s.webp 1300w, assets/img/hero.webp 2200w" imagesizes="(max-width:700px) 130vh, 100vw" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
-<script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&!(navigator.connection&&navigator.connection.saveData)&&!location.hash)document.documentElement.classList.add("intro")</script>
 </head>
 <body>
 <a class="skip" href="#main">Kalo te përmbajtja</a>
@@ -29,21 +28,22 @@
   <nav id="menu" aria-label="Kryesore">
     <a href="#ku-te-dhemb">Ku të dhemb?</a><a href="#sherbimet">Shërbimet</a><a href="#cmimet">Çmimet</a><a href="#mjeket">Mjekët</a><a href="#kontakti">Kontakti</a>
   </nav>
-  <a class="btn btn-y btn-sm" href="#termini">Cakto terminin</a>
+  <a class="btn btn-t btn-sm" href="#termini">Cakto terminin</a>
   <button class="burger" id="burger" aria-expanded="false" aria-controls="menu" aria-label="Menyja"><i></i><i></i></button>
 </header>
 
 <main id="main" tabindex="-1">
 <section class="hero" id="top">
-  <div class="film" aria-hidden="true">
-    <img src="assets/img/hero.webp" alt="" width="1920" height="1080">
-    <video id="film" muted playsinline preload="none" tabindex="-1"></video>
-  </div>
-  <div class="wrap hero-in">
-    <p class="open" id="open"><i></i><span>Hapur çdo ditë, 07:00 deri 23:00</span></p>
-    <h1>Duart që përkujdesen për mirëqenien tënde.</h1>
-    <p class="sub">20 shërbime, laborator, CT dhe farmaci në një ndërtesë, në Fushë Kosovë.</p>
-    <div class="cta"><a class="btn btn-y" href="#termini">Cakto terminin</a><a class="btn btn-o" href="tel:+38349607040">049 607 040</a></div>
+  <div class="stage">
+    <img class="room" id="room" src="assets/img/hero.webp" srcset="assets/img/hero-s.webp 1300w, assets/img/hero.webp 2200w" sizes="(max-width:700px) 130vh, 100vw" alt="Recepsioni i Poliklinikës DaVinci" width="2200" height="1467">
+    <canvas id="win" aria-hidden="true"></canvas>
+    <div class="wrap hero-in" id="heroIn">
+      <p class="open" id="open"><i></i><span>Hapur çdo ditë, 07:00 deri 23:00</span></p>
+      <h1>Duart që përkujdesen për mirëqenien tënde.</h1>
+      <p class="sub">20 shërbime, laborator, CT dhe farmaci në një ndërtesë, në Fushë Kosovë.</p>
+      <div class="cta"><a class="btn btn-w" href="#termini">Cakto terminin</a><a class="btn btn-o" href="tel:+38349607040">049 607 040</a></div>
+    </div>
+    <div class="arrive" id="arrive"><div class="wrap"><p>Mirë se vjen në DaVinci.</p></div></div>
   </div>
 </section>
 
@@ -87,13 +87,12 @@
 
 <section class="tour" aria-labelledby="tour-h">
   <div class="wrap">
-    <div class="head"><h2 id="tour-h">Eja brenda.</h2><p class="lead">Nga recepsioni te farmacia, gjithçka që të duhet është në të njëjtën adresë.</p></div>
+    <div class="head"><h2 id="tour-h">Gjithçka nën një çati.</h2><p class="lead">Vizita, skanimi, analizat dhe ilaçet, pa ndërruar adresë.</p></div>
     <div class="mosaic">
-      <figure class="a"><img src="assets/img/reception.jpg" alt="Recepsioni i Poliklinikës DaVinci me stafin në punë" width="1600" height="1067" loading="lazy"><figcaption><b>Recepsioni</b>Këtu fillon vizita jote.</figcaption></figure>
-      <figure class="b"><img src="assets/img/ct-room.jpg" alt="Salla e CT-së" width="1600" height="1067" loading="lazy"><figcaption><b>CT dhe rentgen</b>Edhe ortopan 3D dhe ultrazë 5D.</figcaption></figure>
-      <figure class="c"><img src="assets/img/lab.jpg" alt="Mostër gjaku në laborator" width="1280" height="1600" loading="lazy"><figcaption><b>Laboratori</b>Mostra analizohet këtu.</figcaption></figure>
-      <figure class="d"><img src="assets/img/dexa.jpg" alt="Pacient gjatë skanimit DEXA" width="1280" height="1600" loading="lazy"><figcaption><b>DEXA</b>Mat dendësinë e kockave.</figcaption></figure>
-      <figure class="e"><img src="assets/img/pharmacy.jpg" alt="Farmacia DaVinci brenda poliklinikës" width="1600" height="1067" loading="lazy"><figcaption><b>Farmacia</b>Receta del nga mjeku, ilaçi të pret brenda.</figcaption></figure>
+      <figure class="a"><img src="assets/img/ct-room.jpg" alt="Salla e CT-së" width="1600" height="1067" loading="lazy"><figcaption><b>CT dhe rentgen</b>Edhe ortopan 3D dhe ultrazë 5D.</figcaption></figure>
+      <figure class="b"><img src="assets/img/dexa.jpg" alt="Pacient gjatë skanimit DEXA" width="1280" height="1600" loading="lazy"><figcaption><b>DEXA</b>Mat dendësinë e kockave.</figcaption></figure>
+      <figure class="b"><img src="assets/img/lab.jpg" alt="Mostër gjaku në laborator" width="1280" height="1600" loading="lazy"><figcaption><b>Laboratori</b>Mostra analizohet këtu.</figcaption></figure>
+      <figure class="a"><img src="assets/img/pharmacy.jpg" alt="Farmacia DaVinci brenda poliklinikës" width="1600" height="1067" loading="lazy"><figcaption><b>Farmacia</b>Receta del nga mjeku, ilaçi të pret brenda.</figcaption></figure>
     </div>
   </div>
 </section>
@@ -151,7 +150,7 @@
         <label>Dita që të përshtatet<input name="dita" type="date"></label>
         <label class="w">Shënim (opsional)<textarea name="shenim" rows="3"></textarea></label>
         <p class="err w" id="err" role="alert" hidden>Shkruaj emrin dhe numrin e telefonit, që të të kthejmë përgjigje.</p>
-        <button class="btn btn-y w" type="submit">Dërgo kërkesën</button>
+        <button class="btn btn-w w" type="submit">Dërgo kërkesën</button>
         <p class="fine w">Butoni e hap email-in tënd me mesazhin gati për t'u dërguar.</p>
       </form>
       <div class="done" id="done" hidden tabindex="-1"><h3>Mesazhi është gati.</h3><p>Shtyp Dërgo në aplikacionin e email-it. Nëse nuk u hap asgjë, na telefono në <a href="tel:+38349607040">049 607 040</a>.</p></div>
