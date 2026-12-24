@@ -5,7 +5,7 @@ One-page website in Albanian. Plain HTML, CSS and JavaScript, no build step.
 - `index.html`: the page
 - `assets/site.css`, `assets/site.js`: styles and behaviour
 - `assets/prices.js`: the 374 published prices. Edit a number here to change a price.
-- `assets/hero.mp4`, `assets/img/`: the logo intro, 3D objects, clinic photos and staff portraits
+- `assets/img/`: the service objects, clinic photos and staff portraits
 - `docs/design-package.md`: design notes
 - `tools/render/`: the Blender scripts that made the 3D images (needs `pip install bpy scikit-image shapely svgpathtools`)
 

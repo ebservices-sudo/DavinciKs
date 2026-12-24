@@ -18,7 +18,7 @@ def tube(X,Y,Z,pts,rs,k=.3):
 B=5.4;LO=(-B,-B,-B);HI=(B,B,B)
 def glass():
     g=mat('g','#dff6f5',rough=.05,coat=1);g.node_tree.nodes['Principled BSDF'].inputs['Alpha'].default_value=.2;return g
-def M(): return dict(p=mat('p','#fafbfa',rough=.24,coat=.6),t=mat('t','#1f8a91',rough=.25,coat=.6),m=mat('m','#a9dcd8',rough=.3,coat=.5),y=mat('y','#ffc62e',rough=.3,coat=.5),c=mat('c','#ff8f7a',rough=.3,coat=.5),d=mat('d','#0d4a50',rough=.3,coat=.4),g=glass())
+def M(): return dict(p=mat('p','#fafbfa',rough=.24,coat=.6),t=mat('t','#1f8a91',rough=.25,coat=.6),m=mat('m','#a9dcd8',rough=.3,coat=.5),y=mat('y','#86bfe0',rough=.3,coat=.5),c=mat('c','#ff8f7a',rough=.3,coat=.5),d=mat('d','#0d4a50',rough=.3,coat=.4),g=glass())
 def obj(f,m,name='o',res=.09,lo=LO,hi=HI,smooth=14):
     o=sdf_mesh(name,f,lo,hi,res);o.data.materials.append(m)
     if smooth: q=o.modifiers.new('s','SMOOTH');q.factor=.5;q.iterations=smooth
